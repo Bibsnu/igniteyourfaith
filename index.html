@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ignite Your Faith | Saints in 60 Seconds</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
   <meta name="description" content="Discover the lives of Catholic saints in 60 seconds. Daily stories of faith, courage, and Christian history." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +23,8 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -42,10 +46,11 @@
     .nav-container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 1rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
 
     .brand {
@@ -55,14 +60,26 @@
       letter-spacing: 0.06em;
       color: var(--text);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
     }
 
-    .brand span { color: var(--gold); }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .brand-text span { color: var(--gold); }
 
     .nav-links {
       display: flex;
       gap: 1.25rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -74,6 +91,24 @@
     }
 
     .nav-links a:hover { color: var(--gold-dark); }
+
+    /* Banner */
+    .site-banner {
+      width: 100%;
+      background: #171411;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-banner-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .site-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
     main {
       max-width: 1080px;
@@ -224,7 +259,7 @@
       color: #FFFFFF;
     }
 
-    /* Archive Section */
+    /* Section Headers */
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -239,6 +274,13 @@
       font-size: 1.6rem;
     }
 
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Archive Section */
     .month-tabs {
       display: flex;
       gap: 0.5rem;
@@ -311,6 +353,103 @@
       color: var(--muted);
     }
 
+    /* Books Store Section */
+    .books-section {
+      margin-bottom: 4.5rem;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(155deg, #2D2720 0%, #171410 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem;
+      color: #FAF8F5;
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-cover-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .book-cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .book-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      gap: 0.5rem;
+    }
+
+    .book-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .book-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .book-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .book-card .btn {
+      width: 100%;
+    }
+
     /* Mission Section */
     .mission-box {
       background: var(--surface);
@@ -337,7 +476,7 @@
     .social-row {
       display: flex;
       justify-content: center;
-      gap: 1rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
@@ -366,14 +505,24 @@
 <body>
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">IGNITE YOUR <span>FAITH</span></a>
+      <a href="#" class="brand">
+        <img src="logo.jpg" alt="Ignite Your Faith Logo" class="brand-logo" />
+        <span class="brand-text">IGNITE YOUR <span>FAITH</span></span>
+      </a>
       <nav class="nav-links">
         <a href="#today">Today</a>
         <a href="#archive">Archive</a>
+        <a href="#books">Books</a>
         <a href="#mission">Mission</a>
       </nav>
     </div>
   </header>
+
+  <section class="site-banner">
+    <div class="site-banner-inner">
+      <img src="banner.png" alt="Ignite Your Faith - Daily Shorts & Sunday Retreats" />
+    </div>
+  </section>
 
   <main>
     <!-- Hero: Saint of the Day -->
@@ -394,7 +543,7 @@
           <div class="hero-controls">
             <button class="btn" id="prev-btn" type="button">&larr; Previous</button>
             <button class="btn" id="next-btn" type="button">Next &rarr;</button>
-            <a class="btn btn-primary" id="yt-link" href="https://youtube.com" target="_blank" rel="noopener">Watch on YouTube</a>
+            <a class="btn btn-primary" id="yt-link" href="https://www.youtube.com/@igniteyoursfaith" target="_blank" rel="noopener">Watch on YouTube</a>
           </div>
         </div>
       </div>
@@ -403,13 +552,86 @@
     <!-- Archive Grid -->
     <section id="archive">
       <div class="section-header">
-        <h2 class="section-title">Saints in 60 Seconds</h2>
+        <div>
+          <h2 class="section-title">Saints in 60 Seconds</h2>
+          <p class="section-subtitle">Click any saint to watch their story.</p>
+        </div>
         <div class="month-tabs" id="month-tabs">
           <button class="tab-btn active" data-month="ALL">All</button>
           <button class="tab-btn" data-month="12">December</button>
         </div>
       </div>
       <div class="archive-grid" id="archive-grid"></div>
+    </section>
+
+    <!-- Books Section -->
+    <section id="books" class="books-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Books &amp; Study Guides</h2>
+          <p class="section-subtitle">Go deeper into the lives of the saints and Christian history.</p>
+        </div>
+      </div>
+
+      <div class="books-grid">
+        <!-- Book 1: Replace cover image, title, price, and buy link -->
+        <article class="book-card">
+          <div>
+            <div class="book-cover">
+              <!-- To use a real cover image, replace the two divs below with: <img src="covers/book-1.jpg" alt="Book cover" /> -->
+              <div class="book-cover-label">Ignite Your Faith</div>
+              <div class="book-cover-title">Saints in 60 Seconds: December Edition</div>
+            </div>
+            <div class="book-meta">
+              <span class="pill">Paperback &amp; eBook</span>
+              <span class="book-price">$14.99</span>
+            </div>
+            <h3 class="book-title">Saints in 60 Seconds: December Edition</h3>
+            <p class="book-desc">
+              A daily companion featuring 31 historical biographies, feast-day reflections, and prayers from the lives of December’s saints.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Order Now</a>
+        </article>
+
+        <!-- Book 2 -->
+        <article class="book-card">
+          <div>
+            <div class="book-cover">
+              <div class="book-cover-label">Early Church</div>
+              <div class="book-cover-title">Witnesses of Courage: Martyrs of the First Centuries</div>
+            </div>
+            <div class="book-meta">
+              <span class="pill">Paperback &amp; Kindle</span>
+              <span class="book-price">$16.99</span>
+            </div>
+            <h3 class="book-title">Witnesses of Courage</h3>
+            <p class="book-desc">
+              Historically grounded accounts of the early Christian men and women who stood firm in faith through Roman persecution.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Order Now</a>
+        </article>
+
+        <!-- Book 3 -->
+        <article class="book-card">
+          <div>
+            <div class="book-cover">
+              <div class="book-cover-label">Family Edition</div>
+              <div class="book-cover-title">Bedtime Stories of the Saints</div>
+            </div>
+            <div class="book-meta">
+              <span class="pill">Illustrated Hardcover</span>
+              <span class="book-price">$19.99</span>
+            </div>
+            <h3 class="book-title">Bedtime Stories of the Saints</h3>
+            <p class="book-desc">
+              Short, inspiring read-aloud biographies designed to introduce children and families to timeless heroes of the Christian faith.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Order Now</a>
+        </article>
+      </div>
     </section>
 
     <!-- Mission & Social -->
@@ -421,9 +643,9 @@
         pointed everything back to Jesus Christ.
       </p>
       <div class="social-row">
-        <!-- Replace with your actual channel links -->
         <a class="btn btn-primary" href="https://www.youtube.com/@igniteyoursfaith" target="_blank" rel="noopener">Subscribe on YouTube</a>
         <a class="btn" href="https://www.facebook.com/igniteyoursfaith" target="_blank" rel="noopener">Follow on Facebook</a>
+        <a class="btn" href="https://www.instagram.com/igniteyoursfaith" target="_blank" rel="noopener">Follow on Instagram</a>
       </div>
     </section>
   </main>
@@ -601,8 +823,13 @@
       if (saints.length === 0) saints = FALLBACK_SAINTS;
 
       const today = getTodayMMDD();
-      const todayIndex = saints.findIndex((s) => s.date === today);
-      const startIndex = todayIndex !== -1 ? todayIndex : saints.length - 1;
+      let startIndex = saints.findIndex((s) => s.date === today);
+      if (startIndex === -1) {
+        const past = saints
+          .map((s, i) => ({ date: s.date, i }))
+          .filter((s) => s.date <= today);
+        startIndex = past.length > 0 ? past[past.length - 1].i : 0;
+      }
 
       renderArchive("ALL");
       renderHero(startIndex);
