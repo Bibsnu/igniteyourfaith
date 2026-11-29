@@ -433,7 +433,7 @@
   </footer>
 
   <script>
-    // Built-in starter data (replace youtubeId with your actual 11-character YouTube Short ID)
+    // Built-in data (supports either an 11-character ID or a full YouTube / Shorts URL)
     const FALLBACK_SAINTS = [
       {
         date: "12-01",
@@ -442,7 +442,7 @@
         subtitle: "Priest, Hermit & Universal Brother",
         patronage: "Patron of the Sahara & Interfaith Dialogue",
         bio: "Once a wealthy, reckless French cavalry officer, Charles de Foucauld experienced a radical conversion and left everything behind to live in quiet prayer, poverty, and friendship among the Tuareg people of the Sahara Desert.",
-        youtubeId: ""
+        youtubeId: "HelNk05iwCM"
       },
       {
         date: "12-02",
@@ -451,7 +451,7 @@
         subtitle: "Virgin & Martyr of Rome",
         patronage: "Patron against Headaches & Epilepsy",
         bio: "Refusing to abandon Christ during Emperor Julian's persecution, young St. Bibiana stood firm through imprisonment and suffering, becoming a timeless witness to quiet courage.",
-        youtubeId: ""
+        youtubeId: "iBD3HbcQIsA"
       },
       {
         date: "12-03",
@@ -460,7 +460,7 @@
         subtitle: "Co-Founder of the Jesuits & Missionary",
         patronage: "Patron of Catholic Missions",
         bio: "Leaving behind academic prestige in Paris, Francis Xavier sailed to India, Japan, and the shores of China, baptizing tens of thousands and carrying the Gospel across Asia.",
-        youtubeId: ""
+        youtubeId: "DKaNhjtV-hQ"
       },
       {
         date: "12-04",
@@ -469,7 +469,7 @@
         subtitle: "Early Christian Martyr",
         patronage: "Patron against Lightning & Fire",
         bio: "Locked in a tower by her pagan father, St. Barbara secretly embraced Christianity and had a third window carved into her bathhouse in honor of the Holy Trinity.",
-        youtubeId: ""
+        youtubeId: "kA_2wFv1PEQ"
       },
       {
         date: "12-05",
@@ -478,7 +478,7 @@
         subtitle: "Abbot & Desert Father",
         patronage: "Founder of Mar Saba Monastery",
         bio: "Seeking silence in the Judean desert, St. Sabas built a cliffside monastery that still stands today and shaped the liturgical prayer life of the Eastern Church.",
-        youtubeId: ""
+        youtubeId: "xiIl6iAeIEI"
       },
       {
         date: "12-06",
@@ -487,7 +487,7 @@
         subtitle: "Bishop & Secret Benefactor",
         patronage: "Patron of Children & Sailors",
         bio: "Born to a wealthy family in modern-day Turkey, Nicholas gave away his inheritance in secret—tossing pouches of gold through a poor father's window to save his three daughters.",
-        youtubeId: ""
+        youtubeId: "aaEwzrjRo9U"
       },
       {
         date: "12-07",
@@ -496,12 +496,19 @@
         subtitle: "Bishop & Doctor of the Church",
         patronage: "Patron of Beekeepers & Learning",
         bio: "A Roman governor acclaimed bishop by the people of Milan, Ambrose poured himself into Scripture and fearless preaching—even inspiring the dramatic conversion of St. Augustine.",
-        youtubeId: ""
+        youtubeId: "-6DWVVIxSLE"
       }
     ];
 
     let saints = [];
     let currentIndex = 0;
+
+    function extractYouTubeId(input) {
+      if (!input) return "";
+      const trimmed = input.trim();
+      const match = trimmed.match(/(?:shorts\/|watch\?v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : trimmed;
+    }
 
     function getTodayMMDD() {
       const now = new Date();
@@ -528,16 +535,17 @@
 
       const videoContainer = document.getElementById("video-container");
       const ytLink = document.getElementById("yt-link");
+      const videoId = extractYouTubeId(saint.youtubeId);
 
-      if (saint.youtubeId) {
+      if (videoId) {
         videoContainer.innerHTML = `
           <iframe
-            src="https://www.youtube.com/embed/${saint.youtubeId}?rel=0"
+            src="https://www.youtube.com/embed/${videoId}?rel=0"
             title="${saint.name} - Saints in 60 Seconds"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen>
           </iframe>`;
-        ytLink.href = `https://www.youtube.com/shorts/${saint.youtubeId}`;
+        ytLink.href = `https://www.youtube.com/shorts/${videoId}`;
         ytLink.style.display = "inline-flex";
       } else {
         videoContainer.innerHTML = `
